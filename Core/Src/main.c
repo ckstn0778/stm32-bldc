@@ -23,7 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "usbd_cdc_if.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -44,7 +44,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t debug_msg[] = "USB CDC Connected!\r\n";
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -92,18 +92,28 @@ int main(void)
 
   /* USER CODE END 2 */
 
-/* Infinite loop */
-/* USER CODE BEGIN WHILE */
-while (1)
-{
-  HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+    HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
 
-  HAL_Delay(500);
+    // USB 연결 및 Enumeration 완료 확인
+    if (hUsbDeviceFS.dev_state == USBD_STATE_CONFIGURED)
+    {
+        // PC로 디버깅 메시지 전송
+        CDC_Transmit_FS(
+            debug_msg,
+            sizeof(debug_msg) - 1
+        );
+    }
 
-  /* USER CODE END WHILE */
+    HAL_Delay(1000);
 
-  /* USER CODE BEGIN 3 */
-}
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
 /* USER CODE END 3 */
 }
 
