@@ -45,9 +45,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-extern USBD_HandleTypeDef hUsbDeviceFS;
 
-uint8_t debug_msg[] = "USB CDC Connected!\r\n";
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -91,25 +89,41 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USB_DEVICE_Init();
-  /* USER CODE BEGIN 2 */
 
+  /* USER CODE BEGIN 2 */
+  USB_DebugPrintf("System Started!\r\n");
+
+  USB_DebugPrintf("USB CDC Initialized!\r\n");
+
+  USB_DebugPrintf("Motor Controller Ready!\r\n");
+
+  uint32_t last_tick = 0U;
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
+    // USB 디버깅 메시지 전송 처리
+    USB_DebugTask();
 
-    // USB 연결 및 Enumeration 완료 확인
-    if (hUsbDeviceFS.dev_state == USBD_STATE_CONFIGURED)
+    // 1초마다 디버깅 메시지 생성
+    if (HAL_GetTick() - last_tick >= 1000U)
     {
-        // PC로 디버깅 메시지 전송
-        CDC_Transmit_FS(
-            debug_msg,
-            sizeof(debug_msg) - 1
+        last_tick = HAL_GetTick();
+
+        USB_DebugPrintf(
+            "Motor Speed: %d RPM\r\n",
+            1500
+        );
+
+        USB_DebugPrintf(
+            "Motor Current: %.2f A\r\n",
+            2.35f
         );
     }
+
+    HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
 
     HAL_Delay(1000);
 
