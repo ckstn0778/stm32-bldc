@@ -2,6 +2,7 @@
 #define DEBUG_H
 
 #include <stdint.h>
+#include <stdarg.h>
 
 int USB_DebugPrintf(const char *fmt, ...);
 

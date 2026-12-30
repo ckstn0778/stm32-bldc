@@ -25,6 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "usbd_cdc_if.h"
 #include "usbd_core.h"
+#include "debug.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -112,15 +113,9 @@ int main(void)
     {
         last_tick = HAL_GetTick();
 
-        USB_DebugPrintf(
-            "Motor Speed: %d RPM\r\n",
-            1500
-        );
+        USB_DebugPrintf("Motor Speed: %d RPM\r\n", 1500);
 
-        USB_DebugPrintf(
-            "Motor Current: %.2f A\r\n",
-            2.35f
-        );
+        USB_DebugPrintf("Motor Current: %.2f A\r\n", 2.35f);
     }
 
     HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);

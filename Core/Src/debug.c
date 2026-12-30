@@ -32,6 +32,8 @@ static volatile uint8_t usb_tx_busy = 0U;
 /* 로그 유실 횟수 */
 static volatile uint32_t dropped_messages = 0U;
 
+extern USBD_HandleTypeDef hUsbDeviceFS;
+
 /*--------------------------------------------------
  * USB_DebugPrintf
  *
