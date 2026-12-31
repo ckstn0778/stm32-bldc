@@ -10,4 +10,6 @@ void USB_DebugTask(void);
 
 void USB_Debug_TxCompleteCallback(void);
 
+void USB_Debug_SetHostReady(uint8_t ready);
+
 #endif /* DEBUG_H */

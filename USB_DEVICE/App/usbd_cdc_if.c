@@ -22,7 +22,7 @@
 #include "usbd_cdc_if.h"
 
 /* USER CODE BEGIN INCLUDE */
-
+#include "debug.h"
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -228,7 +228,16 @@ static int8_t CDC_Control_FS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
     break;
 
     case CDC_SET_CONTROL_LINE_STATE:
+    {
+      USBD_SetupReqTypedef *req = (USBD_SetupReqTypedef *)pbuf;
 
+      uint8_t dtr = (req->wValue & 0x0001U) ? 1U : 0U;
+
+      USB_Debug_SetHostReady(dtr);
+
+      break;
+    }
+      
     break;
 
     case CDC_SEND_BREAK:

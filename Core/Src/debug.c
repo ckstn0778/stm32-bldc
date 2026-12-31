@@ -32,6 +32,9 @@ static volatile uint8_t usb_tx_busy = 0U;
 /* 로그 유실 횟수 */
 static volatile uint32_t dropped_messages = 0U;
 
+/* PC 터미널의 연결 상태 */
+static volatile uint8_t usb_host_ready = 0U;
+
 extern USBD_HandleTypeDef hUsbDeviceFS;
 
 /*--------------------------------------------------
@@ -115,6 +118,12 @@ void USB_DebugTask(void)
         return;
     }
 
+    /* Serial Monitor가 준비되었는지 확인 */
+    if (usb_host_ready == 0U)
+    {
+        return;
+    }
+
     /* 이전 USB 전송이 완료되지 않았다면 대기 */
     if (usb_tx_busy != 0U)
     {
@@ -187,4 +196,14 @@ void USB_DebugTask(void)
 void USB_Debug_TxCompleteCallback(void)
 {
     usb_tx_busy = 0U;
+}
+
+/*--------------------------------------------------
+ * USB_Debug_SetHostReady
+ *
+ * PC 터미널의 연결 상태 변경 함수
+ *--------------------------------------------------*/
+void USB_Debug_SetHostReady(uint8_t ready)
+{
+    usb_host_ready = ready;
 }
